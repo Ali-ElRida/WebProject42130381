@@ -1,0 +1,61 @@
+1️⃣ Register Page
+
+-Collect these inputs:
+Full name
+Email
+Password (min 8 chars)
+Confirm password (must match)
+Phone number
+
+-When the user clicks Register:
+Validate all fields
+If valid → save the new user in localStorage as part of an array
+
+Then show an alert: “Registered successfully”
+Then redirect user → Login page
+At bottom:
+Small text: “Already have an account? Login”
+
+2️⃣ AuthContext (useContext)
+
+This file will contain:
+✔ isAuthenticated state (true / false)
+Default: false
+After login: true
+After logout: false
+
+✔ login() function
+Checks if the email + password match a user stored in localStorage
+If correct → set isAuthenticated = true
+
+✔ logout() function
+Clears state
+Set isAuthenticated = false
+
+✔ Saves registered users in localStorage
+Uses an array so multiple users can register
+Uses JSON.stringify() + JSON.parse()
+
+3️⃣ Login Page
+
+Inputs:
+Email
+Password
+When user clicks Login:
+Fetch users array from localStorage
+Use .find() to check credentials
+
+If user exists:
+Alert: “Login Successful”
+Set isAuthenticated = true in AuthContext
+navigate("/dashboard")
+
+If invalid:
+Alert: “Wrong email or password”
+Keep isAuthenticated = false
+
+4️⃣ ProtectedRoute
+
+Used to block dashboard/ApplicationForm/...  access,Only allow 
+entering protected pages when isAuthenticated == true.
+
